@@ -101,5 +101,9 @@ if (GANDALF_BUILD_EXAMPLES)
   set(SDL_STATIC ON CACHE BOOL "" FORCE)
   set(SDL_SHARED OFF CACHE BOOL "" FORCE)
   add_subdirectory(external/SDL)  
+  set_target_properties(SDL2-static PROPERTIES
+    C_STANDARD 99
+    C_STANDARD_REQUIRED ON
+  )
   add_subdirectory(examples)
 endif()
