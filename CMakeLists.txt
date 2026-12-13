@@ -1,4 +1,4 @@
-cmake_minimum_required(VERSION 3.11)
+cmake_minimum_required(VERSION 3.5)
 set(CMAKE_CXX_STANDARD 17)
  
 project(gandalf-lib VERSION 0.9.1 LANGUAGES CXX)

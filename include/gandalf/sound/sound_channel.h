@@ -26,8 +26,11 @@ namespace gandalf
 
         bool GetEnabled() const;
 
-        /// @returns the current sample
-        virtual byte Tick() = 0;
+        /// Advance channel timing by one emulated APU clock.
+        virtual void Tick() = 0;
+
+        /// @returns the current channel output level
+        virtual byte GetSample() const = 0;
 
         void Serialize(std::ostream& os) const override;
         void Deserialize(std::istream& is, std::uint16_t version) override;

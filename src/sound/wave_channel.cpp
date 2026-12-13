@@ -115,7 +115,7 @@ namespace gandalf
         return (2048 - frequency_register_) * 2;
     }
 
-    gandalf::byte WaveChannel::Tick()
+    void WaveChannel::Tick()
     {
         --timer_;
         if (timer_ == 0) {
@@ -129,7 +129,10 @@ namespace gandalf
 
             sample_buffer_ &= 0x0F;
         }
+    }
 
+    gandalf::byte WaveChannel::GetSample() const
+    {
         return channel_enabled_ ? sample_buffer_ >> kVolumeCodeToShift[volume_code_] : 0;
     }
 } // namespace gandalf

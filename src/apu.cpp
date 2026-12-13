@@ -184,10 +184,8 @@ namespace gandalf
     {
         frame_sequencer_.Tick();
 
-        for (int i = 0; i < 4; ++i) {
-            samples_[i] = sound_channels_[i]->Tick();
-            assert(samples_[i] <= 15);
-        }
+        for (auto& channel : sound_channels_)
+            channel->Tick();
 
         if (!output_handler_)
             return;
@@ -202,6 +200,9 @@ namespace gandalf
 
         for (int i = 0; i < 4; ++i)
         {
+            samples_[i] = sound_channels_[i]->GetSample();
+            assert(samples_[i] <= 15);
+
             if (mute_channel_[i])
                 samples_[i] = 0;
         }

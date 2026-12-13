@@ -116,7 +116,7 @@ namespace gandalf
         }
     }
 
-    byte NoiseChannel::Tick()
+    void NoiseChannel::Tick()
     {
         timer_--;
         if (timer_ == 0)
@@ -132,7 +132,10 @@ namespace gandalf
 
             last_output_ = (lfsr_ & 1) ^ 1;
         }
+    }
 
+    byte NoiseChannel::GetSample() const
+    {
         return channel_enabled_ ? last_output_ * volume_envelope_->GetVolume() : 0;
     }
 
