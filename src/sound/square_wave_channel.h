@@ -21,7 +21,8 @@ namespace gandalf
         byte GetRegister(int index) const override;
         void SetRegister(int index, byte value) override;
 
-        gandalf::byte Tick() override;
+        void Tick() override;
+        gandalf::byte GetSample() const override;
 
     protected:
         virtual void Trigger();

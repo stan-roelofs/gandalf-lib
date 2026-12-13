@@ -148,7 +148,7 @@ namespace gandalf
         return (2048 - (((frequency_high_) << 8) | frequency_low_)) * 4;
     }
 
-    gandalf::byte SquareWaveChannel::Tick()
+    void SquareWaveChannel::Tick()
     {
         --timer_;
         if (timer_ == 0) {
@@ -157,7 +157,10 @@ namespace gandalf
             last_output_ = (kDutyCyclePatterns[pattern_duty_] & (1 << duty_counter_)) ? 1 : 0;
             duty_counter_ = (duty_counter_ + 1) % 8;
         }
+    }
 
+    gandalf::byte SquareWaveChannel::GetSample() const
+    {
         return channel_enabled_ ? last_output_ * volume_envelope_->GetVolume() : 0;
     }
 } // namespace gandalf
